@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+  <!-- Standalone version of the pastel backdrop; the live page uses responsive CSS gradients. -->
+  <defs>
+    <linearGradient id="pastel" x1="0.2113" y1="0" x2="0.7887" y2="1">
+      <stop offset="0" stop-color="#ede8fa"/>
+      <stop offset="0.5" stop-color="#dfedf9"/>
+      <stop offset="1" stop-color="#f7edf3"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.5" cy="0.22" r="0.65" gradientTransform="translate(0 0.044) scale(1 0.8)">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M0 0 H1200 V800 H0 Z" fill="url(#pastel)"/>
+  <path d="M0 0 H1200 V800 H0 Z" fill="url(#light)"/>
+</svg>

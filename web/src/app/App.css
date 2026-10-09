@@ -1,0 +1,86 @@
+@font-face {
+    font-family: "Camera Plain";
+    src: url("../assets/fonts/Camera/ABC Camera Plain/ABCCameraPlainTrial-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    margin: 0;
+    font-family: "Camera Plain", sans-serif;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+main {
+    /* Tune durations here; App advances stages on animation completion. */
+    --textbox-entrance-duration: 0.5s;
+    --wing-entrance-duration: 1.8s;
+    --wing-idle-duration: 6s;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 32px 20px;
+    overflow: clip;
+}
+
+main::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 22%, rgb(255 255 255 / 85%), transparent 55%),
+        linear-gradient(150deg, #ede8fa 0%, #dfedf9 50%, #f7edf3 100%);
+}
+
+.chat-box-container {
+    width: min(560px, 100%);
+    /* Include the shadow in the reveal without changing the chatbox's layout. */
+    padding: 48px;
+    margin: -48px;
+}
+
+main[data-intro-stage="textbox"] .chat-box-container {
+    /* Reveal from top to bottom while gently emerging from the background. */
+    mask-image: linear-gradient(to bottom, black 40%, transparent 60%);
+    mask-size: 100% 300%;
+    mask-repeat: no-repeat;
+    animation: textbox-arrive var(--textbox-entrance-duration) ease-in-out both;
+}
+
+@keyframes textbox-arrive {
+    from {
+        opacity: 0;
+        mask-position: 0 100%;
+        filter: blur(8px);
+        transform: scale(0.96);
+    }
+    45% { opacity: 0.8; }
+    to {
+        opacity: 1;
+        mask-position: 0 0;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main[data-intro-stage="textbox"] .chat-box-container {
+        animation: none;
+        mask-image: none;
+    }
+}

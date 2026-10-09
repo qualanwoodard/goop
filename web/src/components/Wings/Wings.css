@@ -1,0 +1,34 @@
+.wings {
+    position: relative;
+    width: min(780px, 100%, 90dvh);
+    flex: none;
+    pointer-events: none;
+}
+
+.glowing-wings {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    opacity: 0;
+}
+
+.wings[data-state="entering"] .glowing-wings {
+    animation: wings-descend var(--wing-entrance-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wings[data-state="idle"] .glowing-wings {
+    opacity: 1;
+}
+
+@keyframes wings-descend {
+    from { opacity: 0; transform: translateY(-100dvh); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wings[data-state] .glowing-wings {
+        opacity: 1;
+        animation: none;
+    }
+}

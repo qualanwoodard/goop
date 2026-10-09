@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="silver-blue" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#dce8f3"/>
+      <stop offset="1" stop-color="#6c8eaf"/>
+    </linearGradient>
+  </defs>
+  <!-- An abstract halo with a slightly heavier lower face, like a sculpted metal ring. -->
+  <path
+    d="M59 32 A27 18 0 1 0 5 32 A27 18 0 1 0 59 32 Z M53 30 A21 12 0 1 0 11 30 A21 12 0 1 0 53 30 Z"
+    transform="rotate(-25 32 32)"
+    fill="url(#silver-blue)"
+    fill-rule="evenodd"
+  />
+</svg>
