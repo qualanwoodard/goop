@@ -6,6 +6,14 @@
     font-display: swap;
 }
 
+html,
+body,
+#root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 body {
     margin: 0;
     font-family: "Camera Plain", sans-serif;
@@ -24,8 +32,8 @@ main {
     --wing-entrance-duration: 1.8s;
     --wing-idle-duration: 6s;
     isolation: isolate;
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -43,44 +51,45 @@ main::before {
     z-index: -1;
     pointer-events: none;
     background:
+        url("../assets/graphics/grain.svg") 0 0 / 180px 180px repeat,
+        linear-gradient(125deg, transparent 38%, rgb(162 189 222 / 22%) 46%, rgb(255 255 255 / 65%) 50%, rgb(174 182 225 / 26%) 54%, transparent 62%),
+        radial-gradient(ellipse at 22% 78%, rgb(163 199 229 / 28%), transparent 48%),
         radial-gradient(ellipse at 50% 22%, rgb(255 255 255 / 85%), transparent 55%),
         linear-gradient(150deg, #ede8fa 0%, #dfedf9 50%, #f7edf3 100%);
 }
 
 .chat-box-container {
+    flex: none;
     width: min(560px, 100%);
-    /* Include the shadow in the reveal without changing the chatbox's layout. */
+    /* Leave room for the glass shadow during the entrance. */
     padding: 48px;
     margin: -48px;
 }
 
+@media (max-height: 500px) {
+    main {
+        gap: 12px;
+        padding-block: 16px;
+    }
+}
+
 main[data-intro-stage="textbox"] .chat-box-container {
-    /* Reveal from top to bottom while gently emerging from the background. */
-    mask-image: linear-gradient(to bottom, black 40%, transparent 60%);
-    mask-size: 100% 300%;
-    mask-repeat: no-repeat;
-    animation: textbox-arrive var(--textbox-entrance-duration) ease-in-out both;
+    /* Masks, opacity, and filters on this ancestor isolate the glass backdrop.
+       Use movement only so its color stays continuous when the entrance ends. */
+    animation: textbox-arrive var(--textbox-entrance-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes textbox-arrive {
     from {
-        opacity: 0;
-        mask-position: 0 100%;
-        filter: blur(8px);
-        transform: scale(0.96);
+        transform: translateY(12px) scale(0.98);
     }
-    45% { opacity: 0.8; }
     to {
-        opacity: 1;
-        mask-position: 0 0;
-        filter: blur(0);
-        transform: scale(1);
+        transform: translateY(0) scale(1);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     main[data-intro-stage="textbox"] .chat-box-container {
         animation: none;
-        mask-image: none;
     }
 }

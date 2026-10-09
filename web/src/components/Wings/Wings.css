@@ -1,14 +1,16 @@
 .wings {
     position: relative;
     width: min(780px, 100%, 90dvh);
-    flex: none;
+    flex: 0 1 auto;
+    min-height: 0;
+    aspect-ratio: 600 / 320;
     pointer-events: none;
 }
 
 .glowing-wings {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     overflow: visible;
     opacity: 0;
 }

@@ -3,9 +3,24 @@ export const WING_PATH = "M248 184 C260 166 252 145 233 141 C215 138 202 126 192
 
 export const WING_COLORS = [
     { offset: "0%", color: "#ffffff" },
-    { offset: "55%", color: "#c9e6ff" },
-    { offset: "100%", color: "#87b8ed" },
+    { offset: "55%", color: "#d6eaff" },
+    { offset: "100%", color: "#9cbddd" },
 ] as const;
 
-export const WING_GLOW = { halo: 18, bloom: 5 };
+// Lighting parameters shared by the live wings and standalone SVG exports.
+export const GLASS_MATERIAL = {
+    opacity: 0.18,
+    edgeBlur: 2.5,
+    depth: 5,
+    shine: 0.85,
+    sharpness: 30,
+    shadow: "#6f91b6",
+} as const;
+
+export const WING_EDGE_COLORS = [
+    { offset: "0%", color: "#ffffff", opacity: 0.95 },
+    { offset: "38%", color: "#ffffff", opacity: 0.55 },
+    { offset: "62%", color: "#7496bd", opacity: 0.25 },
+    { offset: "100%", color: "#ffffff", opacity: 0.9 },
+] as const;
 export const WING_REST_TRANSFORM = "translate(0 3) rotate(-7 248 184)";

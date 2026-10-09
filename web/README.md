@@ -1,7 +1,7 @@
 # Goop frontend
 
 A small React + TypeScript app built with Vite. The current page has a chat input,
-animated wings, a pastel background, and a metallic halo favicon.
+animated glass wings, a textured pastel background, and a glass halo favicon.
 
 ## Run it
 
