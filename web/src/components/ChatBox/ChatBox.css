@@ -7,18 +7,18 @@
     align-items: center;
     column-gap: 16px;
     padding: 18px 20px 18px 24px;
-    background: rgb(255 255 255 / 48%);
+    background: var(--glass);
     -webkit-backdrop-filter: blur(16px) saturate(115%);
     backdrop-filter: blur(16px) saturate(115%);
-    border: 1px solid rgb(255 255 255 / 40%);
+    border: 1px solid var(--glass-border);
     border-radius: 22px;
-    box-shadow: 0 14px 36px -20px rgb(50 69 99 / 25%);
+    box-shadow: 0 14px 36px -20px var(--glass-shadow);
     transition: box-shadow 200ms ease, border-color 200ms ease;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .chat-box {
-        background: #eef3f9;
+        background: var(--glass-solid);
     }
 }
 
@@ -49,8 +49,8 @@
     border: none;
     padding: 0 2px;
     border-radius: 0;
-    color: #253346;
-    caret-color: #527db6;
+    color: var(--text);
+    caret-color: var(--accent);
     font-size: inherit;
     
     background-color: transparent;
@@ -59,7 +59,7 @@
 .chat-box-placeholder {
     position: absolute;
     inset: 0 2px;
-    color: #6b7480;
+    color: var(--muted-text);
     pointer-events: none;
     white-space: nowrap;
     overflow: hidden;
@@ -84,18 +84,18 @@
     border: none;
     border-radius: 12px;
     background: transparent;
-    color: #697787;
+    color: var(--control-text);
     cursor: pointer;
     transition: background-color 160ms ease, color 160ms ease;
 }
 
 .chat-box-action:hover:not(:disabled):not(.chat-box-submit) {
-    background-color: rgb(255 255 255 / 28%);
-    color: #344f70;
+    background-color: var(--control-hover);
+    color: var(--control-hover-text);
 }
 
 .chat-box-action:active:not(:disabled) {
-    background-color: rgb(111 145 182 / 12%);
+    background-color: var(--control-active);
 }
 
 .chat-box-action svg {
@@ -110,26 +110,26 @@
 
 .chat-box-submit {
     border-radius: 50%;
-    background: #242424;
-    color: #ffffff;
+    background: var(--send-background);
+    color: var(--send-text);
 }
 
 .chat-box-submit:hover:not(:disabled) {
-    background: #363636;
+    background: var(--send-hover);
 }
 
 .chat-box-submit:active:not(:disabled) {
-    background: #151515;
+    background: var(--send-active);
 }
 
 .chat-box-submit:disabled {
-    background: rgb(36 36 36 / 25%);
-    color: rgb(255 255 255 / 85%);
+    background: var(--send-disabled);
+    color: var(--send-disabled-text);
     cursor: default;
 }
 
 .chat-box button:focus-visible {
-    outline: 2px solid #527db6;
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -160,10 +160,10 @@
     max-width: 100%;
     box-sizing: border-box;
     padding: 4px 8px 4px 12px;
-    border: 1px solid rgb(255 255 255 / 60%);
+    border: 1px solid var(--attachment-border);
     border-radius: 16px;
-    color: #3b4b60;
-    background: rgb(255 255 255 / 16%);
+    color: var(--attachment-text);
+    background: var(--attachment-background);
     font-size: 13px;
 }
 
@@ -181,13 +181,13 @@
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: #506987;
+    color: var(--attachment-control);
     font-size: 20px;
     cursor: pointer;
 }
 
 .chat-box-attachments button:hover {
-    background: rgb(255 255 255 / 30%);
+    background: var(--control-hover);
 }
 
 @media (max-width: 480px) {

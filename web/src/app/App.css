@@ -6,6 +6,70 @@
     font-display: swap;
 }
 
+:root {
+    color-scheme: light;
+    --page-base: #dfedf9;
+    --grain-blend: normal;
+    --text: #253346;
+    --muted-text: #6b7480;
+    --accent: #527db6;
+    --glass: rgb(255 255 255 / 48%);
+    --glass-solid: #eef3f9;
+    --glass-border: rgb(255 255 255 / 40%);
+    --glass-shadow: rgb(50 69 99 / 25%);
+    --control-text: #697787;
+    --control-hover-text: #344f70;
+    --control-hover: rgb(255 255 255 / 28%);
+    --control-active: rgb(111 145 182 / 12%);
+    --send-background: #242424;
+    --send-text: #ffffff;
+    --send-hover: #363636;
+    --send-active: #151515;
+    --send-disabled: rgb(36 36 36 / 25%);
+    --send-disabled-text: rgb(255 255 255 / 85%);
+    --attachment-text: #3b4b60;
+    --attachment-border: rgb(255 255 255 / 60%);
+    --attachment-background: rgb(255 255 255 / 16%);
+    --attachment-control: #506987;
+    --backdrop:
+        linear-gradient(125deg, transparent 38%, rgb(162 189 222 / 22%) 46%, rgb(255 255 255 / 65%) 50%, rgb(174 182 225 / 26%) 54%, transparent 62%),
+        radial-gradient(ellipse at 22% 78%, rgb(163 199 229 / 28%), transparent 48%),
+        radial-gradient(ellipse at 50% 22%, rgb(255 255 255 / 85%), transparent 55%),
+        linear-gradient(150deg, #ede8fa 0%, #dfedf9 50%, #f7edf3 100%);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-base: #0d0d0f;
+    --grain-blend: soft-light;
+    --text: #ededee;
+    --muted-text: #ababaf;
+    --accent: #c9c9d2;
+    --glass: rgb(24 24 26 / 80%);
+    --glass-solid: #1c1c1f;
+    --glass-border: rgb(255 255 255 / 12%);
+    --glass-shadow: rgb(0 0 0 / 55%);
+    --control-text: #bdbdc2;
+    --control-hover-text: #f5f5f6;
+    --control-hover: rgb(255 255 255 / 8%);
+    --control-active: rgb(255 255 255 / 14%);
+    --send-background: #dedee2;
+    --send-text: #18181b;
+    --send-hover: #f0f0f2;
+    --send-active: #c5c5cc;
+    --send-disabled: rgb(255 255 255 / 14%);
+    --send-disabled-text: #97979e;
+    --attachment-text: #dcdce0;
+    --attachment-border: rgb(255 255 255 / 16%);
+    --attachment-background: rgb(255 255 255 / 5%);
+    --attachment-control: #c8c8ce;
+    --backdrop:
+        linear-gradient(125deg, transparent 38%, rgb(255 255 255 / 2%) 46%, rgb(255 255 255 / 4%) 50%, rgb(255 255 255 / 2%) 54%, transparent 62%),
+        radial-gradient(ellipse at 22% 78%, rgb(104 104 114 / 5%), transparent 48%),
+        radial-gradient(ellipse at 50% 22%, rgb(140 140 150 / 6%), transparent 55%),
+        linear-gradient(150deg, #111113 0%, #0b0b0d 50%, #131315 100%);
+}
+
 html,
 body,
 #root {
@@ -17,6 +81,8 @@ body,
 body {
     margin: 0;
     font-family: "Camera Plain", sans-serif;
+    background: var(--page-base);
+    color: var(--text);
 }
 
 input,
@@ -52,10 +118,48 @@ main::before {
     pointer-events: none;
     background:
         url("../assets/graphics/grain.svg") 0 0 / 180px 180px repeat,
-        linear-gradient(125deg, transparent 38%, rgb(162 189 222 / 22%) 46%, rgb(255 255 255 / 65%) 50%, rgb(174 182 225 / 26%) 54%, transparent 62%),
-        radial-gradient(ellipse at 22% 78%, rgb(163 199 229 / 28%), transparent 48%),
-        radial-gradient(ellipse at 50% 22%, rgb(255 255 255 / 85%), transparent 55%),
-        linear-gradient(150deg, #ede8fa 0%, #dfedf9 50%, #f7edf3 100%);
+        var(--backdrop);
+    background-blend-mode: var(--grain-blend), normal, normal, normal, normal;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: max(20px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    background: var(--glass);
+    color: var(--control-text);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 4px 16px -8px var(--glass-shadow);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--glass-solid);
+    color: var(--control-hover-text);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .chat-box-container {
