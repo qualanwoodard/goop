@@ -1,67 +1,73 @@
 .wings {
-    position: relative;
-    width: min(780px, 100%, 90dvh);
-    flex: 0 1 auto;
-    min-height: 0;
-    aspect-ratio: 600 / 320;
-    pointer-events: none;
+  position: relative;
+  width: min(780px, 100%, 90dvh);
+  flex: 0 1 auto;
+  min-height: 0;
+  aspect-ratio: 600 / 320;
+  pointer-events: none;
 }
 
 .glowing-wings {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    opacity: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
 }
 
 .wing-plane {
-    position: absolute;
-    inset: 0;
-    margin: auto;
+  position: absolute;
+  inset: 0;
+  margin: auto;
 }
 
 .wing-side {
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
 }
 
 .wing-mirrored {
-    transform: scaleX(-1);
+  transform: scaleX(-1);
 }
 
 .wing-artwork {
-    display: block;
-    width: 100%;
-    height: 100%;
-    /* The pivot is (248, 184) in the original 600 × 320 viewBox. */
-    transform-origin: 41.333333% 57.5%;
-    transform: translateY(0.9375%) rotate(-7deg);
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The pivot is (248, 184) in the original 600 × 320 viewBox. */
+  transform-origin: 41.333333% 57.5%;
+  transform: translateY(var(--wing-rest-offset)) rotate(var(--wing-rest-angle));
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .wings[data-state="idle"] .wing-artwork {
-        will-change: transform;
-    }
+  .wings[data-state="idle"] .wing-artwork {
+    will-change: transform;
+  }
 }
 
 .wings[data-state="entering"] .glowing-wings {
-    animation: wings-descend var(--wing-entrance-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wings-descend var(--wing-entrance-duration) var(--ease-arrive) both;
 }
 
 .wings[data-state="idle"] .glowing-wings {
-    opacity: 1;
+  opacity: 1;
 }
 
 @keyframes wings-descend {
-    from { opacity: 0; transform: translateY(-100dvh); }
-    to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-100dvh);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .wings[data-state] .glowing-wings {
-        opacity: 1;
-        animation: none;
-    }
+  .wings[data-state] .glowing-wings {
+    opacity: 1;
+    animation: none;
+  }
 }

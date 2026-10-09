@@ -1,288 +1,149 @@
-@font-face {
-    font-family: "Camera Plain";
-    src: url("../assets/fonts/Camera/ABC Camera Plain/ABCCameraPlainTrial-Regular.otf") format("opentype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+/* Page layout and movement between home and conversation. */
+.app-shell {
+  /* Home sizing; conversation and responsive overrides follow below. */
+  --composer-width: 560px;
+  --presence-width: 780px;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px 20px;
+  overflow: clip;
 }
 
-:root {
-    color-scheme: light;
-    --page-base: #dfedf9;
-    --grain-blend: normal;
-    --text: #253346;
-    --muted-text: #6b7480;
-    --accent: #527db6;
-    --glass: rgb(255 255 255 / 48%);
-    --glass-solid: #eef3f9;
-    --glass-border: rgb(255 255 255 / 40%);
-    --glass-shadow: rgb(50 69 99 / 25%);
-    --control-text: #697787;
-    --control-hover-text: #344f70;
-    --control-hover: rgb(255 255 255 / 28%);
-    --control-active: rgb(111 145 182 / 12%);
-    --send-background: #242424;
-    --send-text: #ffffff;
-    --send-hover: #363636;
-    --send-active: #151515;
-    --send-disabled: rgb(36 36 36 / 25%);
-    --send-disabled-text: rgb(255 255 255 / 85%);
-    --attachment-text: #3b4b60;
-    --attachment-border: rgb(255 255 255 / 60%);
-    --attachment-background: rgb(255 255 255 / 16%);
-    --attachment-control: #506987;
-    --backdrop:
-        linear-gradient(125deg, transparent 38%, rgb(162 189 222 / 22%) 46%, rgb(255 255 255 / 65%) 50%, rgb(174 182 225 / 26%) 54%, transparent 62%),
-        radial-gradient(ellipse at 22% 78%, rgb(163 199 229 / 28%), transparent 48%),
-        radial-gradient(ellipse at 50% 22%, rgb(255 255 255 / 85%), transparent 55%),
-        linear-gradient(150deg, #ede8fa 0%, #dfedf9 50%, #f7edf3 100%);
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("../assets/graphics/grain.svg") 0 0 / 180px 180px repeat,
+    var(--backdrop);
+  background-blend-mode: var(--grain-blend), normal, normal, normal, normal;
 }
 
-:root[data-theme="dark"] {
-    color-scheme: dark;
-    --page-base: #0d0d0f;
-    --grain-blend: soft-light;
-    --text: #ededee;
-    --muted-text: #ababaf;
-    --accent: #c9c9d2;
-    --glass: rgb(24 24 26 / 80%);
-    --glass-solid: #1c1c1f;
-    --glass-border: rgb(255 255 255 / 12%);
-    --glass-shadow: rgb(0 0 0 / 55%);
-    --control-text: #bdbdc2;
-    --control-hover-text: #f5f5f6;
-    --control-hover: rgb(255 255 255 / 8%);
-    --control-active: rgb(255 255 255 / 14%);
-    --send-background: #dedee2;
-    --send-text: #18181b;
-    --send-hover: #f0f0f2;
-    --send-active: #c5c5cc;
-    --send-disabled: rgb(255 255 255 / 14%);
-    --send-disabled-text: #97979e;
-    --attachment-text: #dcdce0;
-    --attachment-border: rgb(255 255 255 / 16%);
-    --attachment-background: rgb(255 255 255 / 5%);
-    --attachment-control: #c8c8ce;
-    --backdrop:
-        linear-gradient(125deg, transparent 38%, rgb(255 255 255 / 2%) 46%, rgb(255 255 255 / 4%) 50%, rgb(255 255 255 / 2%) 54%, transparent 62%),
-        radial-gradient(ellipse at 22% 78%, rgb(104 104 114 / 5%), transparent 48%),
-        radial-gradient(ellipse at 50% 22%, rgb(140 140 150 / 6%), transparent 55%),
-        linear-gradient(150deg, #111113 0%, #0b0b0d 50%, #131315 100%);
-}
-
-html,
-body,
-#root {
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
-}
-
-body {
-    margin: 0;
-    font-family: "Camera Plain", sans-serif;
-    background: var(--page-base);
-    color: var(--text);
-}
-
-input,
-button,
-textarea,
-select {
-    font: inherit;
-}
-
-main {
-    /* Tune durations here; App advances stages on animation completion. */
-    --textbox-entrance-duration: 0.3s;
-    --wing-entrance-duration: 1.8s;
-    --wing-idle-duration: 6s;
-    isolation: isolate;
-    height: 100vh;
-    height: 100dvh;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    padding: 32px 20px;
-    overflow: clip;
-}
-
-main::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        url("../assets/graphics/grain.svg") 0 0 / 180px 180px repeat,
-        var(--backdrop);
-    background-blend-mode: var(--grain-blend), normal, normal, normal, normal;
-}
-
-.theme-toggle {
-    position: fixed;
-    top: max(20px, env(safe-area-inset-top));
-    right: max(20px, env(safe-area-inset-right));
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--glass-border);
-    border-radius: 50%;
-    background: var(--glass);
-    color: var(--control-text);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 4px 16px -8px var(--glass-shadow);
-    cursor: pointer;
-}
-
-.theme-toggle:hover {
-    background: var(--glass-solid);
-    color: var(--control-hover-text);
-}
-
-.theme-toggle:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-}
-
-.theme-toggle svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.chat-box-container {
-    flex: none;
-    width: min(560px, 100%);
-    /* Leave room for the glass shadow during the entrance. */
-    padding: 48px;
-    margin: -48px;
-    transform-origin: top left;
+.chat-composer-container {
+  flex: none;
+  width: min(var(--composer-width), 100%);
+  /* Leave room for the glass shadow during the entrance. */
+  padding: 48px;
+  margin: -48px;
+  transform-origin: top left;
 }
 
 .agent-presence {
-    position: relative;
-    width: min(780px, 100%, 90dvh);
-    flex: 0 1 auto;
-    min-height: 0;
-    aspect-ratio: 600 / 320;
-    transform-origin: top left;
+  position: relative;
+  width: min(var(--presence-width), 100%, 90dvh);
+  flex: 0 1 auto;
+  min-height: 0;
+  aspect-ratio: 600 / 320;
+  transform-origin: top left;
 }
 
-.agent-presence .wings { width: 100%; height: 100%; }
-
-main[data-view="conversation"] {
-    justify-content: flex-start;
-    gap: 20px;
-    padding-top: 96px;
-    padding-bottom: max(28px, env(safe-area-inset-bottom));
+.agent-presence .wings {
+  width: 100%;
+  height: 100%;
 }
 
-main[data-view="conversation"] .agent-presence {
-    position: absolute;
-    top: 14px;
-    left: calc(50% - 48px);
-    width: 96px;
-    height: 52px;
-    z-index: 1;
+/* Conversation layout. */
+.app-shell[data-view="conversation"] {
+  justify-content: flex-start;
+  gap: 20px;
+  padding-top: 96px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
 
-main[data-view="conversation"] .chat-box-container {
-    z-index: 1;
+.app-shell[data-view="conversation"] .agent-presence {
+  position: absolute;
+  top: 14px;
+  left: calc(50% - 48px);
+  width: 96px;
+  height: 52px;
+  z-index: 1;
+}
+
+.app-shell[data-view="conversation"] .chat-composer-container {
+  z-index: 1;
 }
 
 .back-to-start {
-    position: absolute;
-    top: max(20px, env(safe-area-inset-top));
-    left: max(20px, env(safe-area-inset-left));
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    border: none;
-    border-radius: 22px;
-    padding: 8px 12px;
-    background: transparent;
-    color: var(--muted-text);
-    font-size: 13px;
-    cursor: pointer;
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: none;
+  border-radius: 22px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--muted-text);
+  font-size: 13px;
+  cursor: pointer;
 }
 
-.back-to-start:hover { background: var(--control-hover); color: var(--text); }
-.back-to-start:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.back-to-start:hover {
+  background: var(--control-hover);
+  color: var(--text);
+}
+.back-to-start:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
+/* Responsive layout. */
 @media (max-width: 640px) {
-    main[data-view="conversation"] { padding-top: 84px; padding-inline: 20px; gap: 16px; }
-    .back-to-start { left: 12px; gap: 6px; font-size: 12px; }
+  .app-shell[data-view="conversation"] {
+    padding-top: 84px;
+    padding-inline: 20px;
+    gap: 16px;
+  }
+  .back-to-start {
+    left: 12px;
+    gap: 6px;
+    font-size: 12px;
+  }
 }
 
 @media (max-height: 500px) {
-    main {
-        gap: 12px;
-        padding-block: 16px;
-    }
+  .app-shell {
+    gap: 12px;
+    padding-block: 16px;
+  }
 
-    main[data-view="conversation"] { padding-top: 72px; padding-bottom: 12px; gap: 10px; }
+  .app-shell[data-view="conversation"] {
+    padding-top: 72px;
+    padding-bottom: 12px;
+    gap: 10px;
+  }
 }
 
-main[data-intro-stage="textbox"] .chat-box-container {
-    /* Keep this ancestor opaque so the glass samples the page throughout. */
-    animation: textbox-arrive var(--textbox-entrance-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Home entrance; component surface animation lives with ChatComposer. */
+.app-shell[data-intro-stage="composer"] .chat-composer-container {
+  /* Keep this ancestor opaque so the glass samples the page throughout. */
+  animation: composer-arrive var(--composer-entrance-duration)
+    var(--ease-arrive) both;
 }
 
-main[data-intro-stage="textbox"] .chat-box {
-    animation: textbox-materialize var(--textbox-entrance-duration) ease-in-out both;
-}
-
-main[data-intro-stage="textbox"] :is(.chat-box-input, .chat-box-actions, .chat-box-attachments) {
-    animation: textbox-controls-arrive var(--textbox-entrance-duration) ease-in-out both;
-}
-
-@keyframes textbox-materialize {
-    from {
-        background-color: transparent;
-        border-color: transparent;
-        box-shadow: 0 14px 36px -20px transparent;
-        -webkit-backdrop-filter: blur(0) saturate(115%);
-        backdrop-filter: blur(0) saturate(115%);
-    }
-    to {
-        background-color: var(--chat-surface);
-        border-color: var(--glass-border);
-        box-shadow: 0 14px 36px -20px var(--glass-shadow);
-        -webkit-backdrop-filter: blur(16px) saturate(115%);
-        backdrop-filter: blur(16px) saturate(115%);
-    }
-}
-
-@keyframes textbox-controls-arrive {
-    0%, 15% { opacity: 0; }
-    100% { opacity: 1; }
-}
-
-@keyframes textbox-arrive {
-    from {
-        transform: translateY(12px) scale(0.98);
-    }
-    to {
-        transform: translateY(0) scale(1);
-    }
+@keyframes composer-arrive {
+  from {
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    main[data-intro-stage="textbox"] :is(.chat-box-container, .chat-box, .chat-box-input, .chat-box-actions, .chat-box-attachments) {
-        animation: none;
-    }
+  .app-shell[data-intro-stage="composer"] .chat-composer-container {
+    animation: none;
+  }
 }

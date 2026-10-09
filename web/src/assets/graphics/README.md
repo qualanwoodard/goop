@@ -25,8 +25,8 @@ as the existing spring animation moves it.
 The chatbox uses a flat translucent panel with backdrop blur, a compact horizontal
 layout, a quiet attachment icon, and a solid Send button.
 
-`background.svg` is a reusable rendition of the current backdrop. The live page
-keeps its responsive CSS gradients in `src/app/App.css`; changes to either
+`background.svg` is a reusable rendition of the light backdrop. The live page
+keeps its responsive CSS gradients in `src/styles/theme.css`; changes to either
 background version should also be reflected in the other.
 The grain and diagonal light band sit behind the interface and show softly through
 the chatbox's translucent surface. The grain is static.
@@ -45,5 +45,5 @@ import haloUrl from "../assets/graphics/halo.svg";
 ```
 
 The textbox is a styled, interactive HTML control, so its appearance stays in
-`ChatBox.css` rather than being exported as an image. Font files remain fonts;
+`src/features/chat/ChatComposer/ChatComposer.css` rather than being exported as an image. Font files remain fonts;
 they are under `src/assets/fonts/Camera/`, including the original accompanying note.

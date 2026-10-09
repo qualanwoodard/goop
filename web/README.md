@@ -1,151 +1,120 @@
 # Goop frontend
 
-A small React + TypeScript app built with Vite. The current page has a chat input,
-animated glass wings, a textured pastel background, and a glass halo favicon.
+React + TypeScript + Vite, with plain CSS. The app currently runs independently
+of the backend: submitted messages and attachments stay in the browser. The
+orangutan answer is a labeled local demo; other prompts show an unconnected canvas.
 
-## Run it
+## Run and check
 
-Use Node.js 24 (included in the devcontainer). From the repository root:
+Use Node.js 24 (included in the devcontainer). From `web/`:
 
 ```bash
-cd web
 npm ci
-npm run dev
+npm run dev        # http://localhost:5173
+npm test          # Wing physics regression tests
+npm run typecheck # TypeScript without generating assets or a bundle
+npm run build     # Export artwork, check types, and build dist/
+npm run preview   # http://localhost:4173
 ```
 
-Open http://localhost:5173. Keep the terminal running; Ctrl+C stops the server.
-Once dependencies are installed, you only need `npm run dev` for later sessions.
-The current page works without the backend. Send a message to try the conversation
-transition. “What is an orangutan?” opens a local example with a photograph and
-clickable detail topics; other messages open a prototype placeholder. Stop pauses
-the preview, and **Back to start** lets you replay the transition. This is a UI
-prototype: messages and attachments are not sent to an agent or uploaded.
+Vite refreshes source changes automatically. Wing artwork changes also need
+`npm run assets` while the server is running. `dev` and `build` run that export
+when they start. `node_modules/` and `dist/` are disposable generated output.
 
-Design decisions and open questions are logged in
-[Conversation design notes](../docs/conversation-design.md).
+## Where to change things
 
-## Find your way around
+Paths below are relative to `web/`. Shared colors live in the theme; local
+spacing and sizing live with the component. Visual durations are in milliseconds.
+
+| Change | Edit here |
+| --- | --- |
+| Light/dark colors, text, buttons, attachment colors, page gradient | `src/styles/theme.css` — labeled token groups in each theme |
+| Font family and document defaults | `src/styles/global.css` |
+| Entrance, send transition, answer reveal, hover, pulse, or typing speed | `src/styles/motion.ts` — one source for CSS and JavaScript timing/easing |
+| Composer width, home wing size, page spacing, conversation positioning | `src/app/App.css` |
+| Composer padding, corners, blur, text size, controls, attachment chips | `src/features/chat/ChatComposer/ChatComposer.css` — common variables at the top |
+| Animated prompt suggestions | `src/features/chat/ChatComposer/placeholder.ts` |
+| Typing/erasing behavior | `src/features/chat/ChatComposer/AnimatedPlaceholder.tsx` |
+| Textarea sizing and focus | `src/features/chat/ChatComposer/useComposerTextarea.ts` |
+| Question, answer-area, loading, paused, and status appearance | `src/features/chat/ConversationCanvas/ConversationCanvas.css` |
+| Canvas labels and state-specific copy | `src/features/chat/ConversationCanvas/ConversationCanvas.tsx` |
+| Example facts and source link | `src/features/chat/demo/orangutan.ts` |
+| Example photo, content layout, and detail cards | `src/features/chat/demo/OrangutanPreview.tsx` and its `.css` |
+| Demo delay and which prompts show the example | `src/features/chat/demo/demoResponse.ts` |
+| Wing pressure, damping, rebound, and flap amplitude | `src/components/Wings/wingSpring.ts` — `wingPhysics` at the top |
+| Wing presentation, pivot, and descent path | `src/components/Wings/Wings.css` |
+| Wing shape and glass colors | `src/assets/graphics/wingArtwork.ts`, then `npm run assets` |
+| Theme toggle appearance | `src/app/theme/ThemeToggle.css` |
+| Favicon | `src/assets/graphics/halo.svg`, then `npm run assets` |
+
+For example, adjust `--send-background` in each theme to recolor Send. Change
+`motion.wingEntrance` to tune the wing entrance (currently 1500ms), or
+`motion.layoutTransition` to tune the home/conversation movement. CSS timing
+variables are derived from this module and applied to the app shell; don't
+redeclare them in component stylesheets. The simulated response delay is demo
+behavior, so it lives separately from visual motion.
+
+Responsive overrides are near the bottom of each stylesheet. Theme tokens are
+shared intentionally: changing `--glass` updates every glass surface. To customize
+just the composer, change its local `--composer-surface` variable instead.
+
+## Organization and responsibilities
 
 ```text
-web/
-├── src/
-│   ├── main.tsx                   # Starts React
-│   ├── app/
-│   │   ├── App.tsx                # Assembles the page and sequences its entrance
-│   │   └── App.css                # Layout, backdrop, fonts, and motion durations
-│   ├── components/
-│   │   ├── ChatBox/
-│   │   │   ├── ChatBox.tsx        # Text input, attachments, auto-sizing
-│   │   │   ├── AnimatedPlaceholder.tsx # Isolated typing animation
-│   │   │   └── ChatBox.css
-│   │   ├── Conversation/
-│   │   │   ├── Conversation.tsx   # Submitted question, waiting/paused states, example answer
-│   │   │   └── Conversation.css
-│   │   └── Wings/
-│   │       ├── Wings.tsx          # Cached SVG images with interactive motion
-│   │       ├── Wings.css          # Responsive sizing and descent
-│   │       ├── useWingSpring.ts   # Pointer events and animation frames
-│   │       └── wingSpring.ts      # Spring calculations, independent of React
-│   └── assets/
-│       ├── graphics/              # SVGs and shared wing artwork
-│       └── fonts/Camera/          # Original font family files
-├── public/
-│   ├── favicon.svg               # Browser icon, copied from halo.svg
-│   └── examples/                 # Local example photo and source/license notes
-├── scripts/
-│   └── export-assets.ts          # Exports wing SVGs and syncs the favicon
-├── tests/
-│   └── wingSpring.test.ts
-├── index.html                    # HTML entry point and favicon link
-├── package.json                  # Dependencies and commands
-├── package-lock.json             # Exact dependency versions
-├── tsconfig.json                 # TypeScript settings
-└── vite.config.ts                # Development server and build configuration
+src/
+├── main.tsx                   # Global styles, initial theme, React mount
+├── app/                       # Page composition and layout
+│   ├── App.tsx / App.css
+│   ├── useIntroSequence.ts    # Composer → wings → ready
+│   ├── useLayoutTransition.ts # Measured movement between views
+│   └── theme/                 # Theme preference and toggle
+├── styles/                    # Shared palette, global defaults, motion settings
+├── features/chat/
+│   ├── types.ts               # Submitted message and response status
+│   ├── useConversation.ts     # Submit, stop, retry, reset, pending demo lifecycle
+│   ├── ChatComposer/          # Draft text/files, sizing, placeholder animation
+│   ├── ConversationCanvas/    # Submitted question and response-state rendering
+│   └── demo/                  # Temporary example selection, data, and presentation
+├── components/Wings/          # Decorative wings, browser events, spring physics
+└── assets/                    # Editable graphics and original fonts
 ```
 
-Components are pieces of the page. A `.tsx` file defines their markup and behavior;
-a `.css` file controls their appearance. Keeping each component's files together
-makes it easier to find everything related to that part of the interface.
+Keep component markup, styles, and component-specific hooks together. Use the
+chat feature for chat-owned behavior; reserve `app/` for page-level composition.
+Shared types belong to the feature rather than being exported from a component.
+Keep settings named for what they control and include their units.
 
-A **hook** is a React function whose name starts with `use`. Here, `useWingSpring`
-connects the wing physics to browser events. The math itself lives in `wingSpring.ts`
-so it can be tested without opening a browser.
+`App` keeps the composer and wings mounted across view changes. Draft text and
+files belong to the composer; the submitted question and pending response belong
+to `useConversation`. Retrying or replacing a question resets the answer's local
+selection via a request key without resetting the composer.
 
-`src/assets/` holds artwork and fonts owned by the app. Imported files can be
-processed by Vite. `public/` holds files that need a predictable URL, such as
-`/favicon.svg`, and Vite copies them into the build unchanged.
+Entrances advance on completion events rather than duplicated delays. Reduced
+motion skips them, and placeholder/wing loops pause while the document is hidden.
+The layout hook measures positions before the view changes and animates the same
+DOM elements into their new positions.
 
-`node_modules/` is installed by npm. `dist/` is generated by the production build.
-Both are disposable output; edit the source files rather than either directory.
+## Connecting the backend later
 
-## Make your first change
+Start in `src/features/chat/useConversation.ts`. It currently owns a cleaned-up
+timer and selects a demo response kind; those are the integration points to
+replace with real request state and response data. Keep cancellation on Stop,
+reset, replacement, retry, and unmount so an older response cannot replace the
+current one. The canvas consumes explicit state and response kind, and does not
+interpret prompts itself.
 
-- Change the placeholder text in `src/components/ChatBox/AnimatedPlaceholder.tsx`.
-- Change the page's background or spacing in `src/app/App.css`.
-- Adjust wing pressure, damping, or bounce in `src/components/Wings/wingSpring.ts`.
-- Edit wing shape and colors in `src/assets/graphics/wingArtwork.ts`.
-- Edit the browser icon in `src/assets/graphics/halo.svg`, then run `npm run assets`.
+`SubmittedMessage` holds trimmed text and browser `File` objects. It is a UI type,
+not a server payload. Define the transport, upload handling, real response types,
+and errors when the backend contract is available. There is no API client or
+Vite API proxy configured yet, and the Go gateway currently only exposes `/health`.
 
-Save a source change and Vite updates the page automatically.
-See [Add another page](ADDING-A-PAGE.md) when you need another view.
+The prototype preserves one submitted question. Streaming, real responses,
+attachment processing, and durable history remain future work.
 
-## Animation sequence
+## Artwork and design references
 
-`App.tsx` owns three stages: `textbox`, `wings`, and `ready`. The textbox's
-`animationend` starts the wings' descent. The wings' completion starts the placeholder's
-typing/erasing loop and the idle/hover spring. Each stage uses actual completion events, so
-changing a duration does not require updating other delays.
-
-Tune `--textbox-entrance-duration`, `--wing-entrance-duration`, and
-`--wing-idle-duration` in `App.css`. Reduced motion skips the entrances and stops
-wing movement. Responsive layout and SVG-coordinate pointer tracking accommodate
-screen-size changes. Wings move as composited images, so the browser can reuse their
-static glass shading without repainting it each frame. Placeholder character updates
-stay inside their own component instead of rerendering the form. Both animation loops
-pause while the document is hidden.
-
-## Artwork
-
-See the [graphics guide](src/assets/graphics/README.md) for editable sources and
-standalone SVGs. Export them at any time with:
-
-```bash
-npm run assets
-```
-
-Both `npm run dev` and `npm run build` run this export first. If you change the wing
-artwork while the development server is already running, run `npm run assets`
-again to refresh the standalone copies.
-
-## Send transition prototype
-
-`App.tsx` keeps the same composer and wings mounted when a question is submitted.
-It measures their current positions, switches to the conversation layout, and
-animates from the old positions into the new ones using the Web Animations API.
-The movement lasts 700ms and is skipped for reduced motion.
-
-The preview waits 1800ms before revealing example content. A cleaned-up effect
-owns that timer, so Stop, returning home, and replacing a question cancel the
-pending reveal. Drafts can be typed during the waiting state and survive Stop
-and **Back to start**. Submitted filenames remain visible above the canvas.
-
-`Conversation.tsx` contains the temporary orangutan fixture. Waiting, paused,
-example, and unconnected-response states are explicit. On smaller screens, the
-answer scrolls within the canvas while the composer stays visible. The animal
-facts and photo attribution are documented in `public/examples/README.md`.
-
-## Check and build
-
-```bash
-npm test
-npm run build
-npm run preview
-```
-
-Tests check wing pressure, stability, proportional rebound, and returning to the
-idle rhythm. The build checks TypeScript and produces `dist/`; preview serves that
-output at http://localhost:4173.
-
-For future growth, add `src/pages/` when there are several screens, and add shared
-hooks or utilities only when multiple components need them. This app does not need
-those extra folders yet.
+See the [graphics guide](src/assets/graphics/README.md) for editable versus generated
+assets, [example photo notes](public/examples/README.md) for attribution, and
+[conversation design notes](../docs/conversation-design.md) for the intended UX.
+Keep generated wing SVGs and `public/favicon.svg` in sync using `npm run assets`;
+edit their sources rather than the generated copies.

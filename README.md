@@ -22,8 +22,9 @@ cd web
 npm run dev
 ```
 
-Open http://localhost:5173. The frontend's development server forwards `/api`
-requests to the backend on port 8080.
+Open http://localhost:5173. The frontend currently runs as a local UI prototype
+without an API proxy.
+The backend currently exposes `/health`; chat integration is still to come.
 
 Run Go checks from `backend/`:
 
