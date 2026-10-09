@@ -28,8 +28,8 @@ layout, a quiet attachment icon, and a solid Send button.
 `background.svg` is a reusable rendition of the light backdrop. The live page
 keeps its responsive CSS gradients in `src/styles/theme.css`; changes to either
 background version should also be reflected in the other.
-The grain and diagonal light band sit behind the interface and show softly through
-the chatbox's translucent surface. The grain is static.
+The soft gradients and static grain sit behind the interface and show through
+the chatbox's translucent surface.
 
 `halo.svg` is the editable icon source. The export script copies it to
 `public/favicon.svg` so the browser can fetch it from a stable URL. Edit the source,

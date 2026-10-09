@@ -1,0 +1,68 @@
+.conversation-medium {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.conversation-transcript {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 4px 8px 32px;
+}
+.conversation-message {
+  padding: 20px 22px;
+  margin: 0 0 16px;
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+}
+.conversation-message[data-role="user"] {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+}
+.message-author {
+  display: block;
+  color: var(--muted-text);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+.conversation-message p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.conversation-message .message-progress {
+  color: var(--muted-text);
+  font-size: 13px;
+}
+.message-attachments {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.message-attachments span {
+  color: var(--muted-text);
+}
+.jump-to-latest {
+  position: absolute;
+  bottom: 6px;
+  align-self: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: var(--glass-solid);
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+.conversation-transcript:focus-visible,
+.jump-to-latest:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

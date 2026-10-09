@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { motion, reducedMotionQuery } from "../styles/motion";
 
 // Animate the existing elements from their measured old positions to the new layout.
-export default function useLayoutTransition(inConversation: boolean) {
+export default function useLayoutTransition(inExperience: boolean) {
   const composerRef = useRef<HTMLDivElement>(null);
   const presenceRef = useRef<HTMLDivElement>(null);
   const previousRects = useRef<{ composer: DOMRect; presence: DOMRect } | null>(
@@ -52,7 +52,7 @@ export default function useLayoutTransition(inConversation: boolean) {
     animate(composerRef.current, previous.composer, false);
     animate(presenceRef.current, previous.presence, true);
     return cancelAnimations;
-  }, [inConversation]);
+  }, [inExperience]);
 
   function captureLayout() {
     if (!composerRef.current || !presenceRef.current) return;

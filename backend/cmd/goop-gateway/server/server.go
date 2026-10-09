@@ -3,6 +3,9 @@ package server
 import (
 	"fmt"
 	"net/http"
+	"time"
+
+	"github.com/qualanwoodard/goop/internal/experience"
 )
 
 type Server struct {
@@ -19,6 +22,9 @@ func (s Server) Run() error {
 	mux := http.NewServeMux()
 
 	s.setupRoutes(mux)
+	experiences := experience.NewService(1800 * time.Millisecond)
+	defer experiences.Close()
+	experience.RegisterRoutes(mux, experiences)
 
 	p := new(http.Protocols)
 	p.SetHTTP1(true)

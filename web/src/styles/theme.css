@@ -33,14 +33,6 @@
   --attachment-control: #506987;
   /* Live page background. */
   --backdrop:
-    linear-gradient(
-      125deg,
-      transparent 38%,
-      rgb(162 189 222 / 22%) 46%,
-      rgb(255 255 255 / 65%) 50%,
-      rgb(174 182 225 / 26%) 54%,
-      transparent 62%
-    ),
     radial-gradient(
       ellipse at 22% 78%,
       rgb(163 199 229 / 28%),
@@ -86,14 +78,6 @@
   --attachment-control: #c8c8ce;
   /* Live page background. */
   --backdrop:
-    linear-gradient(
-      125deg,
-      transparent 38%,
-      rgb(255 255 255 / 2%) 46%,
-      rgb(255 255 255 / 4%) 50%,
-      rgb(255 255 255 / 2%) 54%,
-      transparent 62%
-    ),
     radial-gradient(ellipse at 22% 78%, rgb(104 104 114 / 5%), transparent 48%),
     radial-gradient(ellipse at 50% 22%, rgb(140 140 150 / 6%), transparent 55%),
     linear-gradient(150deg, #111113 0%, #0b0b0d 50%, #131315 100%);

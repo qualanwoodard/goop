@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 // All visual timing lives here, in milliseconds. CSS and JavaScript share these values.
-// The simulated response delay belongs to features/chat/demo/demoResponse.ts.
+// Simulated response timing belongs to the backend experience service.
 export const motion = {
   composerEntrance: 300,
   wingEntrance: 1500,

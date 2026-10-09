@@ -1,5 +1,9 @@
 # Conversation canvas — design notes
 
+> These are the original prototype notes. The current architecture and next steps
+> are in [Experiences and mediums](experience-design.md). The orangutan example is
+> now a fact-view medium within a resumable, service-owned experience.
+
 ## Intent
 
 The front page is established. The next experience is a conversation with an agent

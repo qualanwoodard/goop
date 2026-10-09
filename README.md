@@ -22,9 +22,14 @@ cd web
 npm run dev
 ```
 
-Open http://localhost:5173. The frontend currently runs as a local UI prototype
-without an API proxy.
-The backend currently exposes `/health`; chat integration is still to come.
+Open http://localhost:5173. The frontend proxies `/api` to the Go gateway.
+Its demo experience service owns resumable sessions and keeps response work running
+when the page closes. Sending from home lets the backend route to an existing
+experience or create a new one.
+
+Experiences currently live in backend process memory: page closure preserves them,
+but restarting the backend clears them. Responses are scripted local demos.
+See [experiences and mediums](docs/experience-design.md) for the model and API.
 
 Run Go checks from `backend/`:
 

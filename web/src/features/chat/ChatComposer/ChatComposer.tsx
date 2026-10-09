@@ -8,14 +8,18 @@ type ChatComposerProps = {
   animatePlaceholder: boolean;
   placeholder?: string;
   busy?: boolean;
+  disabled?: boolean;
   onStop?: () => void;
-  onSubmit: (message: SubmittedMessage) => void;
+  onSubmit: (
+    message: SubmittedMessage,
+  ) => boolean | void | Promise<boolean | void>;
 };
 
 export default function ChatComposer({
   animatePlaceholder,
   placeholder,
   busy = false,
+  disabled = false,
   onStop,
   onSubmit,
 }: ChatComposerProps) {
@@ -25,13 +29,21 @@ export default function ChatComposer({
   const [files, setFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canSubmit = message.trim().length > 0 || files.length > 0;
+  const [sending, setSending] = useState(false);
 
-  function sendMessage() {
-    if (!canSubmit || busy) return;
-    onSubmit({ text: message.trim(), files });
-    setMessage("");
-    setFiles([]);
-    textareaRef.current?.focus({ preventScroll: true });
+  async function sendMessage() {
+    if (!canSubmit || busy || disabled || sending) return;
+    setSending(true);
+    try {
+      const accepted = await onSubmit({ text: message.trim(), files });
+      if (accepted !== false) {
+        setMessage("");
+        setFiles([]);
+      }
+    } finally {
+      setSending(false);
+      textareaRef.current?.focus({ preventScroll: true });
+    }
   }
 
   function handleFiles(event: ChangeEvent<HTMLInputElement>) {
@@ -47,7 +59,7 @@ export default function ChatComposer({
       !event.nativeEvent.isComposing
     ) {
       event.preventDefault();
-      sendMessage();
+      void sendMessage();
     }
   }
 
@@ -60,7 +72,7 @@ export default function ChatComposer({
       className="chat-composer"
       onSubmit={(event) => {
         event.preventDefault();
-        sendMessage();
+        void sendMessage();
       }}
     >
       <div className="chat-composer-input">
@@ -70,6 +82,7 @@ export default function ChatComposer({
           aria-label="Message"
           rows={1}
           value={message}
+          readOnly={sending}
           placeholder={placeholder}
           onKeyDown={handleKeyDown}
           onChange={handleChange}
@@ -88,6 +101,7 @@ export default function ChatComposer({
               <span title={file.name}>{file.name}</span>
               <button
                 type="button"
+                disabled={sending}
                 aria-label={`Remove ${file.name}`}
                 onClick={() =>
                   setFiles((current) =>
@@ -104,6 +118,7 @@ export default function ChatComposer({
       <div className="chat-composer-actions">
         <button
           type="button"
+          disabled={sending}
           className="chat-composer-action"
           aria-label="Add attachments"
           title="Add attachments"
@@ -131,7 +146,7 @@ export default function ChatComposer({
             className="chat-composer-action chat-composer-submit"
             aria-label="Send message"
             title="Send message"
-            disabled={!canSubmit}
+            disabled={!canSubmit || disabled || sending}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 19V5m-6 6 6-6 6 6" />

@@ -1,9 +1,8 @@
 import Wings from "../components/Wings/Wings";
 import ChatComposer from "../features/chat/ChatComposer/ChatComposer";
-import ConversationCanvas from "../features/chat/ConversationCanvas/ConversationCanvas";
-import { examplePrompt } from "../features/chat/demo/demoResponse";
 import type { SubmittedMessage } from "../features/chat/types";
-import useConversation from "../features/chat/useConversation";
+import ExperienceHost from "../features/experiences/ExperienceHost";
+import useExperience from "../features/experiences/useExperience";
 import { motionStyles } from "../styles/motion";
 import ThemeToggle from "./theme/ThemeToggle";
 import useTheme from "./theme/useTheme";
@@ -13,22 +12,21 @@ import "./App.css";
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
-  const conversation = useConversation();
+  const experience = useExperience();
   const intro = useIntroSequence();
-  const inConversation = conversation.message !== null;
+  const inExperience = experience.selectedId !== null;
   const { composerRef, presenceRef, captureLayout } =
-    useLayoutTransition(inConversation);
+    useLayoutTransition(inExperience);
 
-  function submitMessage(message: SubmittedMessage) {
-    if (!inConversation) captureLayout();
+  async function submitMessage(message: SubmittedMessage) {
+    if (!inExperience) captureLayout();
     intro.complete();
-    conversation.submit(message);
+    return experience.submit(message);
   }
 
   function returnHome() {
     captureLayout();
-    conversation.reset();
-    // The same composer stays mounted, retaining its unsent draft and attachments.
+    experience.leave();
     composerRef.current
       ?.querySelector("textarea")
       ?.focus({ preventScroll: true });
@@ -39,9 +37,9 @@ export default function App() {
       className="app-shell"
       style={motionStyles}
       data-intro-stage={intro.stage}
-      data-view={inConversation ? "conversation" : "home"}
+      data-view={inExperience ? "experience" : "home"}
     >
-      {inConversation && (
+      {inExperience && (
         <button type="button" className="back-to-start" onClick={returnHome}>
           <span aria-hidden="true">←</span> Back to start
         </button>
@@ -59,29 +57,57 @@ export default function App() {
           onSettled={intro.onWingsEntered}
         />
       </div>
-      {conversation.message && (
-        <ConversationCanvas
-          key={conversation.requestVersion}
-          message={conversation.message}
-          state={conversation.responseState}
-          responseKind={conversation.responseKind}
-          onRetry={conversation.retry}
-          onExample={() => submitMessage({ text: examplePrompt, files: [] })}
-        />
+      {experience.error && (
+        <div className="experience-error" role="alert">
+          <span>{experience.error}</span>
+          <button
+            type="button"
+            onClick={() => {
+              void experience.reload();
+            }}
+          >
+            {inExperience ? "Try again" : "Dismiss"}
+          </button>
+        </div>
       )}
+      {experience.snapshot ? (
+        <ExperienceHost
+          snapshot={experience.snapshot}
+          connection={experience.connection}
+          readingStates={experience.readingStates}
+          onRetry={() => {
+            void experience.retry();
+          }}
+          onSelectTopic={(id, index) => {
+            void experience.selectTopic(id, index);
+          }}
+        />
+      ) : null}
       <div
         ref={composerRef}
         className="chat-composer-container"
         onAnimationEnd={intro.onComposerEntered}
       >
         <ChatComposer
-          animatePlaceholder={intro.stage === "ready" && !inConversation}
-          placeholder={inConversation ? "Ask something…" : undefined}
-          busy={conversation.responseState === "preparing"}
-          onStop={conversation.stop}
+          animatePlaceholder={intro.stage === "ready" && !inExperience}
+          placeholder={inExperience ? "Ask something…" : undefined}
+          busy={experience.snapshot?.request.status === "preparing"}
+          disabled={
+            experience.submitting ||
+            (inExperience &&
+              (!experience.snapshot || experience.connection !== "connected"))
+          }
+          onStop={() => {
+            void experience.stop();
+          }}
           onSubmit={submitMessage}
         />
       </div>
+      {!inExperience && (
+        <p className="home-demo-note">
+          Local demo · Experiences stay available while the demo service runs.
+        </p>
+      )}
     </main>
   );
 }
