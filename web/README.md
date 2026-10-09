@@ -15,7 +15,14 @@ npm run dev
 
 Open http://localhost:5173. Keep the terminal running; Ctrl+C stops the server.
 Once dependencies are installed, you only need `npm run dev` for later sessions.
-The current page works without the backend; sending messages is not implemented yet.
+The current page works without the backend. Send a message to try the conversation
+transition. “What is an orangutan?” opens a local example with a photograph and
+clickable detail topics; other messages open a prototype placeholder. Stop pauses
+the preview, and **Back to start** lets you replay the transition. This is a UI
+prototype: messages and attachments are not sent to an agent or uploaded.
+
+Design decisions and open questions are logged in
+[Conversation design notes](../docs/conversation-design.md).
 
 ## Find your way around
 
@@ -31,6 +38,9 @@ web/
 │   │   │   ├── ChatBox.tsx        # Text input, attachments, auto-sizing
 │   │   │   ├── AnimatedPlaceholder.tsx # Isolated typing animation
 │   │   │   └── ChatBox.css
+│   │   ├── Conversation/
+│   │   │   ├── Conversation.tsx   # Submitted question, waiting/paused states, example answer
+│   │   │   └── Conversation.css
 │   │   └── Wings/
 │   │       ├── Wings.tsx          # Cached SVG images with interactive motion
 │   │       ├── Wings.css          # Responsive sizing and descent
@@ -40,7 +50,8 @@ web/
 │       ├── graphics/              # SVGs and shared wing artwork
 │       └── fonts/Camera/          # Original font family files
 ├── public/
-│   └── favicon.svg               # Browser icon, copied from halo.svg
+│   ├── favicon.svg               # Browser icon, copied from halo.svg
+│   └── examples/                 # Local example photo and source/license notes
 ├── scripts/
 │   └── export-assets.ts          # Exports wing SVGs and syncs the favicon
 ├── tests/
@@ -105,6 +116,23 @@ npm run assets
 Both `npm run dev` and `npm run build` run this export first. If you change the wing
 artwork while the development server is already running, run `npm run assets`
 again to refresh the standalone copies.
+
+## Send transition prototype
+
+`App.tsx` keeps the same composer and wings mounted when a question is submitted.
+It measures their current positions, switches to the conversation layout, and
+animates from the old positions into the new ones using the Web Animations API.
+The movement lasts 700ms and is skipped for reduced motion.
+
+The preview waits 1800ms before revealing example content. A cleaned-up effect
+owns that timer, so Stop, returning home, and replacing a question cancel the
+pending reveal. Drafts can be typed during the waiting state and survive Stop
+and **Back to start**. Submitted filenames remain visible above the canvas.
+
+`Conversation.tsx` contains the temporary orangutan fixture. Waiting, paused,
+example, and unconnected-response states are explicit. On smaller screens, the
+answer scrolls within the canvas while the composer stays visible. The animal
+facts and photo attribution are documented in `public/examples/README.md`.
 
 ## Check and build
 

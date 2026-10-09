@@ -8,12 +8,17 @@ import "./ChatBox.css";
 import AnimatedPlaceholder from "./AnimatedPlaceholder";
 
 
+export type SubmittedMessage = { text: string; files: File[] };
+
 type ChatBoxProps = {
     animatePlaceholder: boolean;
-    onSubmit?: (message: { text: string; files: File[] }) => void;
+    placeholder?: string;
+    busy?: boolean;
+    onStop?: () => void;
+    onSubmit?: (message: SubmittedMessage) => void;
 };
 
-export default function ChatBox({ animatePlaceholder, onSubmit }: ChatBoxProps) {
+export default function ChatBox({ animatePlaceholder, placeholder, busy = false, onStop, onSubmit }: ChatBoxProps) {
     const [message, setMessage] = useState("");
     const hasMessage = message.length > 0;
     const [files, setFiles] = useState<File[]>([]);
@@ -21,11 +26,11 @@ export default function ChatBox({ animatePlaceholder, onSubmit }: ChatBoxProps) 
     const canSubmit = message.trim().length > 0 || files.length > 0;
 
     function sendMessage() {
-        if (!canSubmit || !onSubmit) return;
+        if (!canSubmit || !onSubmit || busy) return;
         onSubmit({ text: message.trim(), files });
         setMessage("");
         setFiles([]);
-        textareaRef.current?.focus();
+        textareaRef.current?.focus({ preventScroll: true });
     }
 
     function handleFiles(event: React.ChangeEvent<HTMLInputElement>) {
@@ -102,10 +107,11 @@ export default function ChatBox({ animatePlaceholder, onSubmit }: ChatBoxProps) 
                     aria-label="Message"
                     rows={1}
                     value={message}
+                    placeholder={placeholder}
                     onKeyDown={handleKeyDown}
                     onChange={handleChange}
                 />
-                <AnimatedPlaceholder animatePlaceholder={animatePlaceholder} hasMessage={hasMessage} />
+                {!placeholder && <AnimatedPlaceholder animatePlaceholder={animatePlaceholder} hasMessage={hasMessage} />}
             </div>
             {files.length > 0 && (
                 <ul className="chat-box-attachments" aria-label="Attachments">
@@ -125,9 +131,15 @@ export default function ChatBox({ animatePlaceholder, onSubmit }: ChatBoxProps) 
                     onClick={() => fileInputRef.current?.click()}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                 </button>
-                <button type="submit" className="chat-box-action chat-box-submit" aria-label="Send message" title="Send message" disabled={!canSubmit}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
-                </button>
+                {busy ? (
+                    <button type="button" className="chat-box-action chat-box-submit" aria-label="Stop response" title="Stop response" onClick={onStop}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
+                    </button>
+                ) : (
+                    <button type="submit" className="chat-box-action chat-box-submit" aria-label="Send message" title="Send message" disabled={!canSubmit}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
+                    </button>
+                )}
             </div>
             <input ref={fileInputRef} type="file" multiple hidden onChange={handleFiles} />
         </form>

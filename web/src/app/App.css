@@ -94,7 +94,7 @@ select {
 
 main {
     /* Tune durations here; App advances stages on animation completion. */
-    --textbox-entrance-duration: 0.5s;
+    --textbox-entrance-duration: 0.3s;
     --wing-entrance-duration: 1.8s;
     --wing-idle-duration: 6s;
     isolation: isolate;
@@ -168,6 +168,64 @@ main::before {
     /* Leave room for the glass shadow during the entrance. */
     padding: 48px;
     margin: -48px;
+    transform-origin: top left;
+}
+
+.agent-presence {
+    position: relative;
+    width: min(780px, 100%, 90dvh);
+    flex: 0 1 auto;
+    min-height: 0;
+    aspect-ratio: 600 / 320;
+    transform-origin: top left;
+}
+
+.agent-presence .wings { width: 100%; height: 100%; }
+
+main[data-view="conversation"] {
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 96px;
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+main[data-view="conversation"] .agent-presence {
+    position: absolute;
+    top: 14px;
+    left: calc(50% - 48px);
+    width: 96px;
+    height: 52px;
+    z-index: 1;
+}
+
+main[data-view="conversation"] .chat-box-container {
+    z-index: 1;
+}
+
+.back-to-start {
+    position: absolute;
+    top: max(20px, env(safe-area-inset-top));
+    left: max(20px, env(safe-area-inset-left));
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    border: none;
+    border-radius: 22px;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--muted-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.back-to-start:hover { background: var(--control-hover); color: var(--text); }
+.back-to-start:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+    main[data-view="conversation"] { padding-top: 84px; padding-inline: 20px; gap: 16px; }
+    .back-to-start { left: 12px; gap: 6px; font-size: 12px; }
 }
 
 @media (max-height: 500px) {
@@ -175,12 +233,43 @@ main::before {
         gap: 12px;
         padding-block: 16px;
     }
+
+    main[data-view="conversation"] { padding-top: 72px; padding-bottom: 12px; gap: 10px; }
 }
 
 main[data-intro-stage="textbox"] .chat-box-container {
-    /* Masks, opacity, and filters on this ancestor isolate the glass backdrop.
-       Use movement only so its color stays continuous when the entrance ends. */
+    /* Keep this ancestor opaque so the glass samples the page throughout. */
     animation: textbox-arrive var(--textbox-entrance-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main[data-intro-stage="textbox"] .chat-box {
+    animation: textbox-materialize var(--textbox-entrance-duration) ease-in-out both;
+}
+
+main[data-intro-stage="textbox"] :is(.chat-box-input, .chat-box-actions, .chat-box-attachments) {
+    animation: textbox-controls-arrive var(--textbox-entrance-duration) ease-in-out both;
+}
+
+@keyframes textbox-materialize {
+    from {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: 0 14px 36px -20px transparent;
+        -webkit-backdrop-filter: blur(0) saturate(115%);
+        backdrop-filter: blur(0) saturate(115%);
+    }
+    to {
+        background-color: var(--chat-surface);
+        border-color: var(--glass-border);
+        box-shadow: 0 14px 36px -20px var(--glass-shadow);
+        -webkit-backdrop-filter: blur(16px) saturate(115%);
+        backdrop-filter: blur(16px) saturate(115%);
+    }
+}
+
+@keyframes textbox-controls-arrive {
+    0%, 15% { opacity: 0; }
+    100% { opacity: 1; }
 }
 
 @keyframes textbox-arrive {
@@ -193,7 +282,7 @@ main[data-intro-stage="textbox"] .chat-box-container {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    main[data-intro-stage="textbox"] .chat-box-container {
+    main[data-intro-stage="textbox"] :is(.chat-box-container, .chat-box, .chat-box-input, .chat-box-actions, .chat-box-attachments) {
         animation: none;
     }
 }
