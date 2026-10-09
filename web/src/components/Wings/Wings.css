@@ -8,11 +8,42 @@
 }
 
 .glowing-wings {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
     overflow: visible;
     opacity: 0;
+}
+
+.wing-plane {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+}
+
+.wing-side {
+    position: absolute;
+    inset: 0;
+}
+
+.wing-mirrored {
+    transform: scaleX(-1);
+}
+
+.wing-artwork {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* The pivot is (248, 184) in the original 600 × 320 viewBox. */
+    transform-origin: 41.333333% 57.5%;
+    transform: translateY(0.9375%) rotate(-7deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .wings[data-state="idle"] .wing-artwork {
+        will-change: transform;
+    }
 }
 
 .wings[data-state="entering"] .glowing-wings {

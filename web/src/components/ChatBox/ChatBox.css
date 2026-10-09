@@ -22,9 +22,16 @@
     }
 }
 
-.chat-box textarea {
+.chat-box-input {
     grid-column: 1;
     grid-row: 1;
+    position: relative;
+    min-width: 0;
+    font-size: 17px;
+    line-height: 24px;
+}
+
+.chat-box textarea {
     display: block;
     margin-inline: auto;
     width: 100%;
@@ -44,14 +51,19 @@
     border-radius: 0;
     color: #253346;
     caret-color: #527db6;
-    font-size: 17px;
+    font-size: inherit;
     
     background-color: transparent;
 }
 
-.chat-box textarea::placeholder {
-    color: #526071;
-    opacity: 1;
+.chat-box-placeholder {
+    position: absolute;
+    inset: 0 2px;
+    color: #6b7480;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .chat-box-actions {
@@ -185,7 +197,7 @@
         border-radius: 20px;
     }
 
-    .chat-box textarea {
+    .chat-box-input {
         font-size: 16px;
     }
 }

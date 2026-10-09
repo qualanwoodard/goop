@@ -28,10 +28,11 @@ web/
 │   │   └── App.css                # Layout, backdrop, fonts, and motion durations
 │   ├── components/
 │   │   ├── ChatBox/
-│   │   │   ├── ChatBox.tsx        # Text input, placeholder typing, auto-sizing
+│   │   │   ├── ChatBox.tsx        # Text input, attachments, auto-sizing
+│   │   │   ├── AnimatedPlaceholder.tsx # Isolated typing animation
 │   │   │   └── ChatBox.css
 │   │   └── Wings/
-│   │       ├── Wings.tsx          # Interactive SVG rendering
+│   │       ├── Wings.tsx          # Cached SVG images with interactive motion
 │   │       ├── Wings.css          # Responsive sizing and descent
 │   │       ├── useWingSpring.ts   # Pointer events and animation frames
 │   │       └── wingSpring.ts      # Spring calculations, independent of React
@@ -68,7 +69,7 @@ Both are disposable output; edit the source files rather than either directory.
 
 ## Make your first change
 
-- Change the placeholder text in `src/components/ChatBox/ChatBox.tsx`.
+- Change the placeholder text in `src/components/ChatBox/AnimatedPlaceholder.tsx`.
 - Change the page's background or spacing in `src/app/App.css`.
 - Adjust wing pressure, damping, or bounce in `src/components/Wings/wingSpring.ts`.
 - Edit wing shape and colors in `src/assets/graphics/wingArtwork.ts`.
@@ -80,14 +81,17 @@ See [Add another page](ADDING-A-PAGE.md) when you need another view.
 ## Animation sequence
 
 `App.tsx` owns three stages: `textbox`, `wings`, and `ready`. The textbox's
-`animationend` starts the wings' descent. The wings' completion starts placeholder
-typing and the idle/hover spring. Each stage uses actual completion events, so
+`animationend` starts the wings' descent. The wings' completion starts the placeholder's
+typing/erasing loop and the idle/hover spring. Each stage uses actual completion events, so
 changing a duration does not require updating other delays.
 
 Tune `--textbox-entrance-duration`, `--wing-entrance-duration`, and
 `--wing-idle-duration` in `App.css`. Reduced motion skips the entrances and stops
 wing movement. Responsive layout and SVG-coordinate pointer tracking accommodate
-screen-size changes.
+screen-size changes. Wings move as composited images, so the browser can reuse their
+static glass shading without repainting it each frame. Placeholder character updates
+stay inside their own component instead of rerendering the form. Both animation loops
+pause while the document is hidden.
 
 ## Artwork
 

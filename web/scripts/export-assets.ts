@@ -46,6 +46,9 @@ function wing(mirrored: boolean) {
 }
 
 for (const { name, viewBox, shapes } of [
+    { name: "wing-surface.svg", viewBox: "0 0 600 320", shapes: `
+    <path d="${WING_PATH}" fill="url(#wing-core)" filter="url(#wing-glass)"/>
+    <path d="${WING_PATH}" fill="none" stroke="url(#wing-edge)" stroke-width="0.9" stroke-linejoin="round"/>` },
     { name: "wing-left.svg", viewBox: "35 15 285 285", shapes: wing(false) },
     { name: "wing-right.svg", viewBox: "280 15 285 285", shapes: wing(true) },
     { name: "wings.svg", viewBox: "0 0 600 320", shapes: `${wing(false)}\n${wing(true)}` },
@@ -60,4 +63,4 @@ ${shapes}
 
 // Keep the favicon at a stable URL while retaining its editable source with the artwork.
 copyFileSync(new URL("halo.svg", graphics), new URL("../public/favicon.svg", import.meta.url));
-console.log("Exported left wing, right wing, wing pair, and favicon.");
+console.log("Exported wing surface, left wing, right wing, wing pair, and favicon.");

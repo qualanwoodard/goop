@@ -1,14 +1,12 @@
-import { 
-    useRef, 
+import {
+    useRef,
     useEffect,
     useLayoutEffect,
     useState,
 } from "react";
 import "./ChatBox.css";
+import AnimatedPlaceholder from "./AnimatedPlaceholder";
 
-
-const PLACEHOLDER_ANIM_DURATION = 20;
-const PLACEHOLDER_TEXT = "What do you want to do?"
 
 type ChatBoxProps = {
     animatePlaceholder: boolean;
@@ -17,6 +15,7 @@ type ChatBoxProps = {
 
 export default function ChatBox({ animatePlaceholder, onSubmit }: ChatBoxProps) {
     const [message, setMessage] = useState("");
+    const hasMessage = message.length > 0;
     const [files, setFiles] = useState<File[]>([]);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const canSubmit = message.trim().length > 0 || files.length > 0;
@@ -53,11 +52,10 @@ export default function ChatBox({ animatePlaceholder, onSubmit }: ChatBoxProps) 
 
     function handleChange(event: React.ChangeEvent<HTMLTextAreaElement>) {
         setMessage(event.currentTarget.value);
-        resizeTextArea(event.currentTarget)
     }
 
     const textareaRef = useRef<HTMLTextAreaElement>(null);
-    
+
     useEffect(() => {
         const element = textareaRef.current;
         if (!element) return;
@@ -79,56 +77,36 @@ export default function ChatBox({ animatePlaceholder, onSubmit }: ChatBoxProps) 
         };
     }, []);
 
-    const [placeholder, setPlaceholder] = useState("");
-
     useLayoutEffect(() => {
         if (textareaRef.current) resizeTextArea(textareaRef.current);
-    }, [placeholder, message]);
+    }, [animatePlaceholder, message]);
 
     useEffect(() => {
-        if (placeholder !== PLACEHOLDER_TEXT) return;
+        if (!animatePlaceholder) return;
         // Show the native blinking caret without taking focus from another control.
         if (document.activeElement === document.body) {
             textareaRef.current?.focus({ preventScroll: true });
         }
-    }, [placeholder]);
-    
-    useEffect(() => {
-        if (!animatePlaceholder) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            setPlaceholder(PLACEHOLDER_TEXT);
-            return;
-        }
-        const text = PLACEHOLDER_TEXT;
-        let index = 0;
-
-        const timer = window.setInterval(() => {
-            index += 1;
-            setPlaceholder(text.slice(0, index));
-
-            if (index >= text.length) {
-                window.clearInterval(timer);
-            }
-        }, PLACEHOLDER_ANIM_DURATION);
-
-        return () => window.clearInterval(timer);
     }, [animatePlaceholder]);
+
 
     return (
         <form className="chat-box" onSubmit={(event) => {
             event.preventDefault();
             sendMessage();
         }}>
-            <textarea 
-                ref={textareaRef}
-                className="chat-box-input-text"
-                aria-label="Message"
-                rows={1}
-                placeholder={placeholder}
-                value={message}
-                onKeyDown={handleKeyDown}
-                onChange={handleChange}
-            />
+            <div className="chat-box-input">
+                <textarea
+                    ref={textareaRef}
+                    className="chat-box-input-text"
+                    aria-label="Message"
+                    rows={1}
+                    value={message}
+                    onKeyDown={handleKeyDown}
+                    onChange={handleChange}
+                />
+                <AnimatedPlaceholder animatePlaceholder={animatePlaceholder} hasMessage={hasMessage} />
+            </div>
             {files.length > 0 && (
                 <ul className="chat-box-attachments" aria-label="Attachments">
                     {files.map((file, index) => (

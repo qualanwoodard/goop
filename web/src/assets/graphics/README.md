@@ -2,6 +2,7 @@
 
 | File | Use | Where to edit |
 | --- | --- | --- |
+| `wing-surface.svg` | Untransformed glass artwork used by both animated wings | `wingArtwork.ts`, then `npm run assets` |
 | `wing-left.svg` | A transparent standalone left wing with the page's glass finish | `wingArtwork.ts`, then `npm run assets` |
 | `wing-right.svg` | The mirrored right wing | `wingArtwork.ts`, then `npm run assets` |
 | `wings.svg` | Both wings in their initial resting pose | `wingArtwork.ts`, then `npm run assets` |
@@ -12,8 +13,10 @@
 
 The wing SVGs are generated, static assets you can open in a browser, import into
 a design tool, or reuse elsewhere. Their view boxes include room for the soft shadow.
-The live `Wings` component uses the same artwork definitions and supplies its own
-unique SVG IDs and interactive transforms.
+The live `Wings` component uses `wing-surface.svg` as a cached image, mirrors it for
+the right wing, and applies CSS transforms for interactive motion. This keeps the
+glass filters out of the per-frame painting work. Run `npm run assets` after changing
+the shared artwork to update both the live image and standalone exports.
 
 The glass finish combines a translucent fill, light calculated from the curved
 silhouette, and a fine reflective edge. It simulates glass shading; it does not
