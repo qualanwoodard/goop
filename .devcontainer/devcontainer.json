@@ -24,15 +24,14 @@
             "version": "latest"
         }
     },
-    "postCreateCommand": "npm install -g @openai/codex && npm --prefix web ci",
-    "forwardPorts": [5173, 8080],
+    "postCreateCommand": "npm install -g @openai/codex && bash .devcontainer/setup-paper-mcp.sh && npm --prefix web ci && cd tools && go install ./goop",
+    "forwardPorts": [
+        5173
+    ],
     "portsAttributes": {
         "5173": {
             "label": "Goop frontend",
             "onAutoForward": "openBrowser"
-        },
-        "8080": {
-            "label": "Goop gateway"
         }
     },
     "customizations": {

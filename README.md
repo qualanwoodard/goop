@@ -1,39 +1,34 @@
 # Goop
 
-- `backend/`: Go module and gateway server.
-- `web/`: React + TypeScript frontend. See [the frontend guide](web/README.md).
+- `web/`: Standalone React + TypeScript UI prototype. See [the frontend guide](web/README.md).
+- `backend/`: Empty Go service structure for future implementation. See [backend layout](backend/README.md).
+- `api/`: Reserved for contracts once the API is designed.
+- `ml/`: Python work.
 - `deploy/`: Infrastructure configuration.
-- `docs/`: Architecture notes.
+- `docs/`: Design notes.
 
-Open this repository in the devcontainer to get the development tools and frontend
-dependencies installed automatically.
-
-Run the backend in one terminal:
-
-```bash
-cd backend
-go run ./cmd/goop-gateway
-```
-
-Run the frontend in another terminal:
+Open this repository in the devcontainer to install the development tools and
+frontend dependencies automatically. Start the frontend:
 
 ```bash
 cd web
 npm run dev
 ```
 
-Open http://localhost:5173. The frontend proxies `/api` to the Go gateway.
-Its demo experience service owns resumable sessions and keeps response work running
-when the page closes. Sending from home lets the backend route to an existing
-experience or create a new one.
+The devcontainer also registers Paper MCP with Codex. Keep Paper Desktop running
+on your Mac with a file open, then start a new Codex session inside the container.
+It connects through Docker Desktop's `host.docker.internal:29979` using Paper's
+[supported HTTP endpoint](https://paper.design/docs/mcp); the Mac's `paper` CLI
+cannot run inside the Linux container. A localhost `Host` header satisfies Paper's
+host validation, using Codex's [MCP HTTP header configuration](https://developers.openai.com/codex/mcp).
 
-Experiences currently live in backend process memory: page closure preserves them,
-but restarting the backend clears them. Responses are scripted local demos.
-See [experiences and mediums](docs/experience-design.md) for the model and API.
+For an existing container, run `bash .devcontainer/setup-paper-mcp.sh` once and
+restart Codex (or rebuild the container). Check registration with
+`codex mcp get paper`. Rerunning setup replaces only the `paper` MCP entry.
 
-Run Go checks from `backend/`:
+Open http://localhost:5173. All interactions use browser-local placeholders;
+no backend process or API is required. Returning home or reloading discards the
+preview. Attachments display metadata without uploading files.
 
-```bash
-go test ./...
-go vet ./...
-```
+Backend services and API contracts are intentionally unimplemented. The UI's
+experiences and mediums describe presentation concepts, not a required API model.

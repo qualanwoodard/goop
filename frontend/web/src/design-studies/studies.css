@@ -1,0 +1,77 @@
+.study {height:100dvh;display:flex;flex-direction:column;background:var(--backdrop);color:var(--text);--study-line:color-mix(in srgb,var(--text) 12%,transparent)}
+.study * {box-sizing:border-box}
+.study button,.study a { -webkit-tap-highlight-color:transparent }
+.study button {color:inherit;cursor:pointer}
+.study button:focus-visible,.study a:focus-visible,.study [tabindex]:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.study-toolbar {display:flex;align-items:center;gap:28px;padding:12px 28px;border-bottom:1px solid var(--study-line);background:var(--glass);flex:none}
+.study-label {font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-text)}
+.study-toolbar>div {display:flex;gap:4px}
+.study-toolbar button {border:0;background:transparent;border-radius:6px;font-size:12px;padding:10px 14px;color:var(--muted-text)}
+.study-toolbar button[aria-pressed=true] {background:var(--control-active);color:var(--text)}
+.study-prototype {margin-left:auto;font-size:11px;color:var(--muted-text)}
+.study-header {position:relative;display:flex;align-items:center;gap:15px;height:85px;padding:0 36px;flex:none}
+.study-home {font-size:23px;letter-spacing:-1.5px;color:var(--text);text-decoration:none}
+.study-home span {font-size:17px;color:var(--muted-text);margin-left:14px}
+.study-title {font-size:12px;color:var(--muted-text)}
+.study-wings {position:absolute;width:86px;height:48px;left:calc(50% - 43px);top:13px}
+.study-wings .wings {width:100%;height:100%}
+.study-header .theme-toggle {position:absolute;top:20px;right:28px}
+.study-workspace {width:min(100% - 64px,1040px);margin:0 auto;flex:1;min-height:0;display:flex;gap:44px}
+.study-reading {position:relative;min-width:0;min-height:0;flex:1;display:flex;flex-direction:column}
+.study-reading-tools {display:flex;justify-content:space-between;align-items:center;max-width:700px;width:100%;margin:0 auto;padding:4px 0 16px}
+.study-reading-tools button {background:none;border:0;font-size:12px;padding:8px;color:var(--muted-text)}
+.study-scroll {overflow:auto;scrollbar-width:thin;min-height:0;flex:1;overscroll-behavior:contain;padding:0 26px 32px}
+.study-exchange {max-width:648px;margin:0 auto;padding:10px 0 34px;scroll-margin-top:10px}
+.study-exchange+.study-exchange {border-top:1px solid var(--study-line);padding-top:32px}
+.study-question {margin-bottom:30px}
+.study-question p {font-size:15px;line-height:1.6;margin:8px 0 0;color:var(--muted-text)}
+.study-answer>.study-label {display:block;margin-bottom:14px}
+.study-prose {font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.study-prose h2 {font-size:28px;line-height:1.25;letter-spacing:-.8px;font-weight:500;margin:0 0 20px}
+.study-prose h3 {font-size:17px;line-height:1.5;font-weight:600;margin:28px 0 10px}
+.study-prose p {margin:0 0 18px}
+.study-prose ul,.study-prose ol {padding-left:23px;margin:12px 0 24px}
+.study-prose li {padding-left:5px;margin:7px 0}
+.study-prose strong {font-weight:600}
+.study-prose blockquote {border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin:25px 0;color:var(--muted-text)}
+.study-table {overflow-x:auto;margin:24px 0}
+.study-prose table {border-collapse:collapse;width:100%;text-align:left;font-size:12px;white-space:nowrap}
+.study-prose th {font-weight:500;color:var(--muted-text)}
+.study-prose th,.study-prose td {padding:12px 16px 12px 0;border-bottom:1px solid var(--study-line)}
+.study-prose pre {overflow-x:auto;background:var(--control-active);border:1px solid var(--study-line);border-radius:8px;padding:20px;font-size:12px;line-height:1.8}
+.study-prose a {color:var(--text);text-underline-offset:4px}
+.study-prose .study-footnote {font-size:11px;color:var(--muted-text)}
+.study-footer {flex:none;padding:22px 24px 12px}
+.study-composer {max-width:650px;margin:auto}
+.study-footer>p {font-size:11px;text-align:center;color:var(--muted-text);margin:18px auto 0;max-width:760px;line-height:1.6}
+.study-outline {width:220px;flex:none;padding-top:12px}
+.study-outline>.study-label {display:block;margin-bottom:20px}
+.study-outline button {display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;line-height:1.6;font-size:12px;padding:14px 12px;border:0;border-left:1px solid var(--study-line);background:none;color:var(--muted-text)}
+.study-outline button span {font-size:10px;opacity:.65}
+.study-outline button[aria-current] {border-left:2px solid var(--accent);background:var(--control-active);color:var(--text)}
+.study-history {position:absolute;right:0;top:44px;z-index:3;padding:22px;background:var(--glass-solid);border:1px solid var(--study-line);border-radius:12px;box-shadow:0 15px 45px var(--glass-shadow)}
+.study-history .study-outline {padding:0;width:240px}
+.study[data-direction='1'] .study-workspace {max-width:820px}
+.study[data-direction='1'] .study-scroll {background:color-mix(in srgb,var(--glass-solid) 65%,transparent);border:1px solid var(--study-line);border-radius:12px;padding:32px 48px}
+.study[data-direction='2'] .study-scroll {padding-top:10px}
+@media(max-width:760px) {
+.study-toolbar {padding:8px 10px;gap:8px;flex-wrap:wrap;justify-content:center}
+.study-toolbar>.study-label,.study-prototype {display:none}
+.study-toolbar button {font-size:10px;padding:10px 9px}
+.study-header {height:72px;padding:0 20px}
+.study-title {max-width:145px;font-size:10px}
+.study-wings {display:none}
+.study-header .theme-toggle {right:14px;top:14px}
+.study-workspace {width:calc(100% - 32px);gap:12px}
+.study-scroll {padding:0 6px 20px}
+.study-prose {font-size:14px}
+.study-prose h2 {font-size:24px}
+.study[data-direction='1'] .study-scroll {padding:22px 18px}
+.study[data-direction='2'] .study-workspace {flex-direction:column}
+.study-workspace>.study-outline {width:100%;padding:0;display:flex;overflow-x:auto;flex-shrink:0}
+.study-workspace>.study-outline>.study-label {display:none}
+.study-workspace>.study-outline button {min-width:150px;padding:8px;font-size:10px;border-left:0;border-bottom:1px solid var(--study-line)}
+.study-workspace>.study-outline button[aria-current] {border-bottom:2px solid var(--accent)}
+.study-footer {padding:16px 18px 10px}
+.study-footer>p {font-size:10px;margin-top:12px}
+}

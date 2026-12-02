@@ -1,0 +1,259 @@
+.experience-frame {
+  --canvas-width: 960px;
+  --answer-min-height: min(420px, 48dvh);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--canvas-width), 100%);
+  flex: 1;
+  min-height: 0;
+  animation: canvas-arrive var(--canvas-entrance-duration) var(--ease-standard)
+    var(--canvas-entrance-delay) both;
+}
+
+/* Submitted question and attachments. */
+.question-context {
+  flex: none;
+  box-sizing: border-box;
+  max-height: 40%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 8px 0 24px;
+}
+
+.canvas-eyebrow {
+  display: block;
+  color: var(--muted-text);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.question-context h1 {
+  font-size: clamp(19px, 2.5vw, 25px);
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 8px 0 0;
+  max-height: 100px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.submitted-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 64px;
+  overflow: auto;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.submitted-files li {
+  padding: 5px 10px;
+  background: var(--attachment-background);
+  border: 1px solid var(--attachment-border);
+  border-radius: 12px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Scrollable answer area. */
+.canvas-content {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 2px 4px 12px;
+  margin-inline: -4px;
+}
+
+/* Empty workspace and action controls. */
+.canvas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: var(--answer-min-height);
+  padding: 30px 16px;
+  box-sizing: border-box;
+}
+.canvas-empty-symbol {
+  color: var(--muted-text);
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+.canvas-empty h2 {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+.canvas-empty p {
+  max-width: 350px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted-text);
+  margin: 0 0 24px;
+}
+.canvas-button {
+  padding: 12px 20px;
+  background: var(--glass);
+  color: var(--text);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.canvas-button span {
+  margin-left: 16px;
+}
+.canvas-button:hover {
+  background: var(--glass-solid);
+}
+.experience-frame button:focus-visible,
+.experience-frame a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Status and reveal motion. */
+.canvas-status {
+  flex: none;
+  min-height: 18px;
+  text-align: center;
+  color: var(--muted-text);
+  font-size: 11px;
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+.status-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 7px;
+  vertical-align: middle;
+  animation: status-pulse var(--status-pulse-duration) var(--ease-gentle)
+    infinite;
+}
+@keyframes status-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes canvas-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .question-context {
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-height: 500px) {
+  .question-context {
+    padding-top: 0;
+    padding-bottom: 12px;
+  }
+  .canvas-status {
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-frame,
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* The composition changes without replacing the experience frame. */
+.experience-frame[data-wide="true"] {
+  --canvas-width: 1180px;
+}
+.experience-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.medium-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  gap: 28px;
+}
+.medium-workspace[data-count="2"] {
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+}
+.medium-panel {
+  min-height: 0;
+  min-width: 0;
+  container-type: inline-size;
+}
+.medium-panel[data-medium-type="fact-view"] {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 2px 4px 16px;
+}
+.latest-submission {
+  flex: none;
+  max-height: 70px;
+  overflow: auto;
+  color: var(--muted-text);
+  font-size: 12px;
+  margin-top: 10px;
+}
+.latest-submission p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.resume-response {
+  align-self: center;
+  flex: none;
+  margin-top: 12px;
+}
+@media (max-width: 1023px) {
+  .medium-workspace[data-count="2"] {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+  .medium-workspace[data-count="2"]
+    .medium-panel[data-medium-type="conversation"] {
+    height: 300px;
+    flex: none;
+  }
+  .medium-workspace[data-count="2"]
+    .medium-panel[data-medium-type="fact-view"] {
+    overflow: visible;
+    flex: none;
+  }
+}
+
+/* Conversation uses a single reading surface. */
+.experience-frame[data-reading="true"][data-wide="false"] {
+  --canvas-width: 820px;
+}
+.experience-frame[data-reading="true"] .canvas-content {
+  padding-bottom: 0;
+}
+.experience-frame[data-reading="true"] .canvas-status {
+  margin-top: 10px;
+  font-size: 10px;
+}

@@ -1,0 +1,88 @@
+/* Shared color palette. Override the same tokens in the dark theme below. */
+:root {
+  color-scheme: light;
+  /* Page and text. */
+  --page-base: #dfedf9;
+  --photo-caption-text: #ffffff;
+  --photo-caption-shadow: rgb(0 0 0 / 68%);
+  --grain-blend: normal;
+  --text: #223553;
+  --muted-text: #637394;
+  --accent: #527db6;
+  /* Glass surfaces. */
+  --glass: rgb(255 255 255 / 48%);
+  --glass-solid: #eef3f9;
+  --glass-border: rgb(255 255 255 / 40%);
+  --glass-shadow: rgb(50 69 99 / 25%);
+  /* Icon controls. */
+  --control-text: #637394;
+  --control-hover-text: #344f70;
+  --control-hover: rgb(255 255 255 / 28%);
+  --control-active: rgb(111 145 182 / 12%);
+  /* Send and stop button. */
+  --send-background: #242424;
+  --send-text: #ffffff;
+  --send-hover: #363636;
+  --send-active: #151515;
+  --send-disabled: rgb(36 36 36 / 25%);
+  --send-disabled-text: rgb(255 255 255 / 90%);
+  /* Attachment chips. */
+  --attachment-text: #3b4b60;
+  --attachment-border: rgb(255 255 255 / 60%);
+  --attachment-background: rgb(255 255 255 / 16%);
+  --attachment-control: #506987;
+  /* Live page background. */
+  --backdrop:
+    radial-gradient(
+      ellipse at 28% 74%,
+      rgb(172 214 250 / 48%),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 22%,
+      rgb(255 255 255 / 85%),
+      transparent 55%
+    ),
+    linear-gradient(130deg, #eeebfc 0%, #e0effb 52%, #f6edf9 100%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Page and text. */
+  --page-base: #19202c;
+  --grain-blend: soft-light;
+  --text: #dce4f1;
+  --muted-text: #a2aec2;
+  --accent: #a9c1e8;
+  /* Glass surfaces. */
+  --glass: rgb(36 46 64 / 62%);
+  --glass-solid: #293448;
+  --glass-border: rgb(175 196 229 / 14%);
+  --glass-shadow: rgb(5 10 20 / 32%);
+  /* Icon controls. */
+  --control-text: #a9b8d0;
+  --control-hover-text: #e5edfa;
+  --control-hover: rgb(168 193 234 / 10%);
+  --control-active: rgb(168 193 234 / 14%);
+  /* Send and stop button. */
+  --send-background: #dedee2;
+  --send-text: #18181b;
+  --send-hover: #f0f0f2;
+  --send-active: #c5c5cc;
+  --send-disabled: rgb(168 193 234 / 14%);
+  --send-disabled-text: #97979e;
+  /* Attachment chips. */
+  --attachment-text: #d0dcee;
+  --attachment-border: rgb(255 255 255 / 16%);
+  --attachment-background: rgb(255 255 255 / 5%);
+  --attachment-control: #b2c5e0;
+  /* Live page background. */
+  --backdrop:
+    radial-gradient(ellipse at 28% 74%, rgb(62 100 151 / 22%), transparent 55%),
+    radial-gradient(
+      ellipse at 50% 22%,
+      rgb(106 121 158 / 16%),
+      transparent 58%
+    ),
+    linear-gradient(130deg, #222334 0%, #192332 52%, #292433 100%);
+}
