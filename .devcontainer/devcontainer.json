@@ -2,45 +2,9 @@
     "name": "goop",
     "image": "debian:trixie",
     "features": {
-        "ghcr.io/devcontainers/features/python:1": {
-            "version": "3.12.15",
-            "installTools": false
-        },
         "ghcr.io/devcontainers/features/go:1": {
             "version": "1.27.1",
             "installGoTools": false
-        },
-        "ghcr.io/devcontainers/features/node:2": {
-            "version": "lts",
-            "nodeGypDependencies": false,
-            "pnpmVersion": "none"
-        },
-        "ghcr.io/devcontainers/features/terraform:1": {
-            "version": "latest",
-            "tflint": "none",
-            "terragrunt": "none"
-        },
-        "ghcr.io/devcontainers/features/aws-cli:1": {
-            "version": "latest"
-        }
-    },
-    "postCreateCommand": "npm install -g @openai/codex && bash .devcontainer/setup-paper-mcp.sh && npm --prefix web ci && cd tools && go install ./goop",
-    "forwardPorts": [
-        5173
-    ],
-    "portsAttributes": {
-        "5173": {
-            "label": "Goop frontend",
-            "onAutoForward": "openBrowser"
-        }
-    },
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "golang.go",
-                "hashicorp.terraform",
-                "ms-python.python"
-            ]
         }
     }
 }
